@@ -1,0 +1,137 @@
+/* --- BỐ CỤC CHÍNH (FIXED LAYOUT) --- */
+
+/* Container chính nằm bên phải Sidebar App */
+.submission-detail-main {
+    flex-grow: 1;
+    background-color: #f3f4f6;
+    height: calc(100vh - 70px); /* Chiều cao màn hình trừ Header App */
+    display: flex;
+    flex-direction: column; /* Xếp dọc: Top Bar ở trên, Nội dung ở dưới */
+    overflow: hidden; /* 🛑 Ngăn cả trang bị cuộn */
+}
+
+/* 1. Thanh tiêu đề phía trên (ĐỨNG YÊN) */
+.sub-top-bar {
+    flex-shrink: 0; /* Không bị co lại */
+    padding: 15px 30px;
+    background-color: #f3f4f6; /* Cùng màu nền */
+    z-index: 10;
+}
+
+.sub-title-row {
+    display: flex; align-items: center; gap: 15px; margin-top: 10px;
+}
+.sub-title-row h2 {
+    font-size: 22px; color: #1f2937; margin: 0; font-weight: 700;
+}
+.badge-done {
+    background-color: #dbeafe; color: #1e40af; padding: 4px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 700;
+}
+
+/* Wrapper chứa 2 cột (Sidebar Info + Câu hỏi) */
+.sub-layout-columns {
+    display: flex;
+    gap: 25px;
+    flex-grow: 1; /* Chiếm hết chiều cao còn lại */
+    padding: 0 30px 20px 30px; /* Padding xung quanh */
+    overflow: hidden; /* 🛑 Ngăn wrapper cuộn */
+    align-items: stretch; /* Kéo dãn 2 cột bằng nhau */
+}
+
+/* 2. CỘT TRÁI: THÔNG TIN (ĐỨNG YÊN) */
+.sub-sidebar-info {
+    width: 320px;
+    flex-shrink: 0;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow-y: auto; /* Cho phép cuộn riêng sidebar nếu nội dung quá dài */
+    padding-right: 5px; /* Để tránh thanh cuộn đè nội dung */
+    
+    /* Ẩn thanh cuộn của sidebar cho đẹp */
+    scrollbar-width: none; 
+}
+.sub-sidebar-info::-webkit-scrollbar { display: none; }
+
+/* Khi bị đóng */
+.sub-sidebar-info.collapsed {
+    width: 0; margin-right: 0; opacity: 0; padding: 0; overflow: hidden;
+}
+
+.sidebar-inner-content {
+    width: 320px; /* Giữ kích thước nội dung không bị méo */
+    padding-bottom: 20px;
+}
+
+/* 3. CỘT PHẢI: CÂU HỎI (LƯỚT/CUỘN ĐƯỢC) */
+.sub-content-questions {
+    flex-grow: 1;
+    overflow-y: auto; /* ✅ CHỈ CUỘN VÙNG NÀY */
+    padding-right: 10px; /* Khoảng cách với thanh cuộn */
+    padding-bottom: 50px;
+}
+
+/* Tùy chỉnh thanh cuộn cho đẹp */
+.sub-content-questions::-webkit-scrollbar { width: 6px; }
+.sub-content-questions::-webkit-scrollbar-track { background: #f1f1f1; }
+.sub-content-questions::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+.sub-content-questions::-webkit-scrollbar-thumb:hover { background: #bbb; }
+
+
+/* --- CÁC STYLE CHI TIẾT (Card, Button,...) GIỮ NGUYÊN --- */
+
+/* Nút ĐÓNG sidebar */
+.btn-toggle-sidebar.close {
+    position: absolute; top: 10px; right: 10px;
+    background: #f3f4f6; border: none; width: 30px; height: 30px;
+    border-radius: 50%; cursor: pointer; z-index: 10;
+    display: flex; align-items: center; justify-content: center; color: #666;
+}
+.btn-toggle-sidebar.close:hover { background: #e5e7eb; color: #333; }
+
+/* Nút MỞ sidebar */
+.btn-open-sidebar {
+    position: sticky; top: 0; z-index: 5; /* Dính lên đầu khi cuộn */
+    background: white; border: 1px solid #ddd; color: #1e3a8a;
+    padding: 8px 15px; border-radius: 6px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); animation: fadeIn 0.3s ease;
+}
+
+/* Card Styles */
+.student-card, .score-card {
+    background: white; padding: 20px; border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 15px;
+}
+.student-card { text-align: center; padding-top: 35px; }
+.student-avatar { width: 60px; height: 60px; background-color: #eff6ff; color: #3b82f6; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; }
+.student-info h3 { margin: 0; font-size: 16px; color: #333; }
+.student-info p { margin: 5px 0 0; font-size: 13px; color: #666; }
+
+.score-title { font-weight: 700; color: #6b7280; font-size: 13px; text-transform: uppercase; margin-bottom: 15px; }
+.score-number { font-size: 18px; color: #333; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+.score-number span { font-weight: bold; color: #1e3a8a; font-size: 20px; }
+.meta-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #4b5563; }
+
+.comment-box { margin-top: 5px; padding: 10px; background: #f9fafb; border: 1px dashed #ccc; border-radius: 6px; font-size: 13px; color: #888; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.btn-delete-sub { width: 100%; margin-top: 20px; padding: 10px; background: none; border: none; color: #ef4444; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; cursor: pointer; font-weight: 500; }
+.btn-delete-sub:hover { background-color: #fef2f2; border-radius: 6px; }
+
+/* Question Styles */
+.section-header { background: white; padding: 15px 20px; border-radius: 10px 10px 0 0; font-weight: 700; color: #1f2937; border-bottom: 1px solid #e5e7eb; }
+.question-card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 20px; }
+.question-header { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.q-num { font-weight: bold; color: #333; font-size: 16px; }
+.q-id { color: #9ca3af; font-size: 13px; }
+.question-text { font-size: 16px; color: #1f2937; margin-bottom: 20px; line-height: 1.5; }
+
+.options-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.option-item { display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid #e5e7eb; border-radius: 8px; background-color: #fff; font-size: 15px; color: #374151; }
+.opt-label { font-weight: 600; }
+.opt-content { flex-grow: 1; }
+.option-item.correct { border-color: #22c55e; background-color: #f0fdf4; color: #15803d; font-weight: 600; }
+.option-item.wrong { border-color: #ef4444; background-color: #fef2f2; color: #b91c1c; }
+.option-item.user-selected { box-shadow: 0 0 0 2px #bfdbfe; }
+.correct-hint { margin-top: 15px; text-align: right; font-size: 14px; color: #15803d; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }

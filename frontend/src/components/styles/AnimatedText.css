@@ -1,0 +1,27 @@
+/* src/components/AnimatedText/AnimatedText.css */
+
+.animated-highlight {
+  /* Gradient màu cho chữ */
+  background: linear-gradient(90deg, #0a5a82, #4cce9a); /* Gradient giống logo */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent; /* fallback for non-webkit browsers */
+  font-weight: inherit; /* Kế thừa độ đậm từ h1 */
+}
+
+/* Con trỏ nhấp nháy */
+.animated-cursor {
+  display: inline-block;
+  background-color: #0a5a82; /* Màu con trỏ, có thể là màu của gradient */
+  width: 2px; /* Độ dày của con trỏ */
+  height: 1em; /* Chiều cao bằng chiều cao của chữ */
+  margin-left: 5px;
+  animation: blink 0.8s infinite; /* Hiệu ứng nhấp nháy */
+  vertical-align: middle; /* Căn giữa theo chiều dọc với text */
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

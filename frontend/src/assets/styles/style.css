@@ -1,0 +1,460 @@
+/* --- Cài đặt chung & Biến --- */
+:root {
+  --primary-color: #7c3aed; /* Màu tím chính */
+  --light-purple: #f3e8ff;
+  --text-dark: #2d3748;
+  --text-light: #5a6a82;
+  --bg-color: #f8f7fe;
+  --border-color: #e2e8f0;
+}
+
+body {
+  font-family: Arial, sans-serif; /* Bạn nên dùng font-family cụ thể hơn như trong ảnh */
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- Nút bấm (Buttons) --- */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+ 
+  background-image: linear-gradient(90deg, #1bc3c9, #4cce9a);
+  color: white;
+  border: none; /* Đảm bảo nút không có viền */
+}
+
+.btn-primary:hover {
+  
+  box-shadow: 0 4px 15px rgba(0, 120, 150, 0.3);
+  transform: translateY(-2px); /* Nút "nhấc" lên một chút */
+  opacity: 1; /* Tắt hiệu ứng opacity cũ nếu có */
+}
+
+.btn-secondary {
+  background-color: white;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+.btn-secondary:hover {
+  background-color: var(--light-purple);
+}
+
+.btn-lg {
+   padding: 14px 28px;
+   font-size: 17px;
+}
+
+/* --- Header --- */
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-img {
+  height: 80px; /* Điều chỉnh chiều cao theo ý muốn của bạn */
+  /* width: auto; Giữ tỷ lệ khung hình */
+  object-fit: contain; /* Đảm bảo hình ảnh vừa vặn mà không bị cắt */
+}
+
+
+.nav-menu {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  font-size: 16px;
+}
+.nav-link:hover {
+  color: var(--primary-color);
+}
+
+/* --- Hero Section --- */
+.hero {
+  padding: 80px 0;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Cột trái */
+.hero-content {
+  flex: 1;
+}
+
+.hero-tag {
+  /* Thiết lập vị trí để pseudo-element có thể nằm trên nó */
+  position: relative; 
+  z-index: 1; /* Đảm bảo tag nằm trên viền */
+
+  display: inline-block;
+  background-color: ffffff; /* Màu nền bên trong */
+  color: var(--primary-color);
+  padding: 8px 16px; /* Khoảng cách bên trong text */
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+
+  /* Đảm bảo nội dung không bị tràn ra ngoài */
+  overflow: hidden; 
+}
+
+/* Tạo lớp viền gradient bằng pseudo-element */
+.hero-tag::before {
+  content: ""; /* Bắt buộc phải có content cho pseudo-element */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px; /* Phải khớp với border-radius của hero-tag */
+  padding: 2px; /* Độ dày của viền gradient */
+  background: linear-gradient(90deg, #1bc3c9, #4cce9a); /* Gradient màu như logo */
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, /* mask phần nội dung */
+    linear-gradient(#fff 0 0); /* mask viền */
+  -webkit-mask-composite: xor; /* Kết hợp mask */
+  mask-composite: exclude; /* Tương tự xor cho các trình duyệt khác */
+  z-index: -1; /* Đặt viền phía sau nội dung text */
+}
+
+.hero-heading {
+  font-size: 30px;
+  line-height: 0.1;
+  margin: 20px 0;
+  color: var(--text-dark);
+}
+.hero-text{
+    font-size: 48px;
+}
+.hero-heading .highlight {
+  color: var(--primary-color);
+}
+
+.hero-description {
+  font-size: 18px;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 500px; /* Giới hạn chiều rộng của text */
+}
+
+.hero-social-proof {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.avatars-placeholder {
+  /* Placeholder cho hình ảnh avatar */
+  width: 120px;
+  height: 48px;
+  background: url('https://user-images.githubusercontent.com/4961939/102377209-3f62c000-3f9c-11eb-8d4b-f46b18c61aba.png') no-repeat center center;
+  background-size: contain;
+}
+
+.social-text p {
+  margin: 0;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.rating {
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 20px;
+}
+
+/* Cột phải */
+/* --- Cột phải (Hero Image) --- */
+.hero-image {
+  flex: 1;
+  display: flex; /* Dùng flexbox để căn giữa video */
+  justify-content: center;
+  align-items: center;
+  
+  padding: 20px; /* Thêm padding xung quanh video */
+}
+
+.youtube-video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* Tỷ lệ khung hình 16:9 (chiều cao = 56.25% chiều rộng) */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px; /* Bo tròn góc của video */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Đổ bóng nhẹ */
+}
+
+.youtube-video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none; /* Xóa border mặc định của iframe */
+}
+
+/* Điều chỉnh lại vị trí của AI badge và Star badge nếu cần */
+
+
+.star-badge {
+  
+  font-size: 36px;
+  filter: grayscale(0.2);
+  
+}
+
+
+.image-placeholder-main {
+  width: 100%;
+  height: 500px;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(124, 58, 237, 0.1);
+  position: relative;
+  padding: 20px;
+  background-image: url('https://i.imgur.com/8pA4sWc.png'); /* Placeholder image */
+  background-size: 90%;
+  background-repeat: no-repeat;
+  background-position: center 80px;
+}
+
+.image-placeholder-mobile {
+  width: 150px;
+  height: 300px;
+  background-color: #f4f4f5;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  position: absolute;
+  bottom: 40px;
+  left: -40px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  background-image: url('https://i.imgur.com/g8x8qG9.png'); /* Placeholder image */
+  background-size: 90%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.ai-badge {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  background: linear-gradient(to right, #8a2be2, #7c3aed);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.star-badge {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 40px;
+  filter: grayscale(0.2);
+}
+/* --- Footer Section --- */
+.footer {
+  background-color: #313131; /* Màu nền xám đậm */
+  color: #d1d5db; /* Màu chữ xám nhạt */
+  padding: 60px 0 30px 0;
+  font-size: 15px;
+}
+
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cột đều nhau */
+  gap: 30px;
+}
+
+/* Tùy chỉnh cho cột 1 rộng hơn */
+.footer-top-grid .footer-brand {
+  grid-column: span 1; /* Cột 1 */
+  /* Nếu muốn cột 1 rộng hơn: grid-template-columns: 2fr 1fr 1fr 1fr; */
+}
+
+/* Logo ở Footer */
+.logo-footer {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff; /* Màu trắng */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.logo-icon-footer {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--primary-color); /* Dùng màu tím từ biến của bạn */
+  color: white;
+  border-radius: 8px;
+  font-size: 24px;
+}
+
+.footer-slogan {
+  margin: 0;
+  color: #ffffff; /* Slogan màu trắng */
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.footer-socials a {
+  color: #d1d5db;
+  font-size: 24px; /* Tăng cỡ nếu dùng icon thật */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #ffffff;
+}
+
+/* Tiêu đề cột link */
+.footer-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff; /* Tiêu đề màu trắng */
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Danh sách link */
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-list li {
+  margin-bottom: 12px;
+}
+
+.footer-list a {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-list a:hover {
+  color: #ffffff;
+}
+
+/* Đường kẻ ngang */
+.footer-divider {
+  border: 0;
+  border-top: 1px solid #4b5563; /* Màu xám đậm hơn */
+  margin: 40px 0;
+}
+
+/* Phần Tải xuống & Thanh toán */
+.footer-middle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.payment-icons,
+.download-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.payment-icons img {
+  height: 30px; /* Điều chỉnh chiều cao icon thanh toán */
+  object-fit: contain;
+}
+
+.download-badges img {
+  height: 35px; /* Điều chỉnh chiều cao icon App store */
+  object-fit: contain;
+}
+
+/* Phần Copyright */
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  color: #9ca3af; /* Màu xám nhạt hơn */
+}
+/* --- Cập nhật đoạn CSS này --- */
+.footer-socials {
+  display: flex;
+  gap: 16px; /* Khoảng cách giữa các icon */
+  margin-top: 20px;
+}
+
+.footer-socials a {
+  /* Đây là màu icon (màu trắng/xám nhạt như trong ảnh) */
+  color: #d1d5db; 
+  
+  /* Đây là kích thước icon "nhỏ" (bạn có thể đổi 20px thành 18px, 22px...) */
+  font-size: 20px; 
+  
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #ffffff; /* Đổi màu trắng khi hover */
+}

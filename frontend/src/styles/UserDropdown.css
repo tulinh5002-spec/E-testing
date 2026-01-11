@@ -1,0 +1,147 @@
+/* frontend/src/styles/UserDropdown.css (CẬP NHẬT CHO HOVER) */
+
+.user-dropdown-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    z-index: 1000; 
+}
+
+/* Nút/Vùng Tên Người Dùng */
+.header-profile-toggle {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: transparent;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    transition: background-color 0.2s ease-in-out;
+    height: 40px;
+    box-sizing: border-box;
+}
+
+.header-profile-toggle .user-icon {
+    font-size: 18px; 
+    margin-right: 8px; 
+    color: #555; /* Màu icon */
+}
+
+.header-profile-toggle:hover {
+    background-color: #f0f0f0; 
+}
+
+/* -------------------------------------- */
+/* ⭐️ LOGIC HOVER BẰNG CSS */
+/* -------------------------------------- */
+
+.dropdown-menu-content {
+    position: absolute;
+    top: calc(100% + 10px); 
+    right: 0;
+    width: 250px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #e0e0e0;
+
+    /* ⭐️ ẨN MENU MẶC ĐỊNH */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px); /* Hiệu ứng trượt nhẹ */
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* ⭐️ HIỂN THỊ MENU KHI DI CHUỘT VÀO CONTAINER CHA */
+.user-dropdown-container:hover .dropdown-menu-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* -------------------------------------- */
+/* CÁC PHẦN CÒN LẠI CỦA MENU GIỮ NGUYÊN */
+/* -------------------------------------- */
+
+.dropdown-header {
+    padding: 15px;
+    background-color: #fdfdfd;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+}
+
+.dropdown-header .user-full-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+}
+
+.dropdown-header .user-role {
+    margin: 2px 0 0 0; 
+    font-size: 13px;
+    color: #888;
+}
+
+.dropdown-items-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-item, .dropdown-logout {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px; 
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+    font-size: 15px; 
+    color: #333; 
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5; 
+    color: #000; 
+}
+
+.dropdown-item.separated {
+    border-top: 1px solid #eeeeee; 
+    margin-top: 5px; 
+    padding-top: 17px; 
+}
+
+.item-icon {
+    margin-right: 12px; 
+    font-size: 18px; 
+    width: 20px; 
+    text-align: center;
+    color: #666;
+}
+
+.dropdown-item:hover .item-icon {
+    color: #007bff; 
+}
+
+.dropdown-logout {
+    border-top: 1px solid #eeeeee;
+    color: #dc3545; 
+    font-weight: 500;
+    margin-top: 5px; 
+    padding-top: 17px; 
+}
+
+.dropdown-logout .item-icon {
+    color: #dc3545; 
+}
+
+.dropdown-logout:hover {
+    background-color: #fef4f4; 
+    color: #c82333; 
+}

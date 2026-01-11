@@ -1,0 +1,152 @@
+/* --- 1. BỐ CỤC RIÊNG CHO TRANG CLASS LIST --- */
+
+/* Class bao ngoài mới (Thay cho .eduquiz-dashboard) */
+.classlist-dashboard {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f4f6f8;
+}
+
+/* Class phần thân mới (Thay cho .main-content-area) */
+.classlist-body {
+    display: flex; /* Xếp Sidebar và Content nằm ngang */
+    flex: 1;       /* Chiếm hết chiều cao còn lại */
+    overflow: hidden;
+    width: 100%;
+}
+
+/* --- Sidebar & Content bên trong --- */
+/* Chúng ta tận dụng lại style của sidebar cũ nhưng ép nó nằm trong layout mới */
+.classlist-body .main-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: white;
+    border-right: 1px solid #e0e0e0;
+    overflow-y: auto;
+}
+
+/* Nội dung chính */
+.class-list-content {
+    flex: 1; /* Tự động giãn hết chiều rộng còn lại */
+    padding: 20px 30px;
+    overflow-y: auto; /* Scroll nằm ở đây */
+    height: 100%;
+    background-color: #fcfcfc;
+}
+
+/* --- CÁC STYLE KHÁC GIỮ NGUYÊN --- */
+
+/* Header Row */
+.class-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.class-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* --- Menu Dropdown & Button --- */
+.add-menu-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-add-new {
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+}
+
+.add-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 8px;
+    width: 280px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border: 1px solid #f0f0f0;
+    padding: 8px 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    animation: slideUpMenu 0.2s ease-out;
+}
+
+.add-dropdown-menu .menu-item {
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+    transition: background 0.2s;
+}
+
+.add-dropdown-menu .menu-item:hover {
+    background-color: #f3f4f6;
+    color: #1e3a8a;
+}
+
+.add-dropdown-menu .menu-item span {
+    font-weight: bold; font-size: 16px; color: #666;
+}
+
+@keyframes slideUpMenu {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Các nút khác */
+.btn-white {
+    background-color: white; border: 1px solid #ddd; color: #555;
+    padding: 8px 12px; border-radius: 6px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.btn-white:hover { background-color: #f9fafb; }
+
+/* Search Bar */
+.class-search-bar { position: relative; margin-bottom: 25px; }
+.class-search-bar input { width: 100%; padding: 12px 15px 12px 40px; border: 1px solid #e5e7eb; border-radius: 8px; outline: none; }
+.class-search-bar input:focus { border-color: #1e3a8a; }
+.search-icon-inside { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #999; }
+
+/* Grid & Card */
+.class-group-section { margin-bottom: 30px; }
+.group-title { font-weight: 600; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.class-card {
+    background-color: #f3f4f6; border-radius: 8px; padding: 20px;
+    cursor: pointer; transition: all 0.2s; border: 1px solid transparent;
+}
+.class-card:hover { background-color: #e5e7eb; transform: translateY(-2px); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
+.class-name { font-size: 16px; font-weight: 700; color: #1f2937; margin: 0; line-height: 1.4; }
+.more-options { color: #9ca3af; cursor: pointer; }
+.card-bottom { display: flex; justify-content: space-between; font-size: 13px; color: #6b7280; }

@@ -1,0 +1,30 @@
+/* frontend/src/styles/MainHeader.css
+   Tách riêng CSS Header để tránh xung đột với QuizList.css (teacher).
+*/
+
+.main-header{
+  background-color:#fff;
+  padding:5px 10px;
+  box-shadow:0 2px 4px rgba(0,0,0,0.05);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.header-branding{
+  display:flex;
+  align-items:center;
+}
+
+.header-logo {
+  height: 60px !important; /* Thêm !important để ép buộc kích thước */
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}

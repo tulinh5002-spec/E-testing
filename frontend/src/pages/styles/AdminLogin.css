@@ -1,0 +1,332 @@
+
+/* --- GENERAL LAYOUT --- */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 0;
+  background-color: #f0f2f5; 
+}
+
+/* Thẻ bao ngoài - CHO PHÉP cuộn toàn bộ khi cần */
+.login-card {
+  display: flex;
+  width: 850px; 
+  max-width: 90%; 
+  max-height: 90vh; /* Giới hạn chiều cao tối đa */
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+  overflow: hidden; /* Ẩn overflow toàn bộ card */
+}
+
+/* --- LEFT COLUMN: BANNER/BRANDING - CỐ ĐỊNH --- */
+.login-banner {
+  flex: 1; 
+  /* MÀU NỀN MỚI - Gradient xanh lá cây */
+  background: linear-gradient(135deg, #42c5e6 0%, #38bee7 50%, #31cae8 100%);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  position: relative;
+  min-height: 500px; /* Chiều cao tối thiểu */
+}
+
+.logo-placeholder {
+  margin-bottom: 30px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Style cho hình ảnh logo */
+.logo-image {
+  width: 180px; /* Kích thước phù hợp cho logo */
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 38px; 
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.logo-subtext {
+  font-size: 18px; 
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.slogan {
+  font-size: 22px; 
+  font-weight: 700;
+  position: absolute;
+  bottom: 25px; 
+  width: 80%;
+}
+
+/* --- RIGHT COLUMN: LOGIN/REGISTER FORM CONTENT - CUỘN ĐƯỢC --- */
+.login-content {
+  flex: 1; 
+  padding: 40px 50px 30px 50px; 
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 500px; /* Chiều cao tối thiểu */
+}
+
+/* CSS cho chế độ compact (register) */
+.login-content.compact-mode {
+  padding: 30px 50px 20px 50px; /* Giảm padding để tiết kiệm không gian */
+}
+
+/* Container cho form để có thể cuộn */
+.form-container {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.welcome-heading {
+  color: #2563eb;
+  font-size: 28px; 
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.welcome-subtext {
+  color: #8c8c8c;
+  margin-bottom: 20px; 
+  font-size: 15px;
+}
+
+.login-form-new {
+  text-align: left;
+}
+
+.error {
+  color: red;
+  margin-bottom: 12px; 
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Thông báo thành công */
+.success {
+  color: #28a745;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login-form-new label {
+  display: block;
+  margin: 8px 0 4px 0; 
+  font-weight: 500; 
+  color: #333;
+  font-size: 14px;
+}
+
+.login-form-new input,
+.role-select {
+  width: 100%;
+  padding: 12px 15px; 
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 10px; 
+  box-sizing: border-box; 
+  font-size: 15px; 
+  transition: border-color 0.3s; 
+}
+
+.login-form-new input:focus,
+.role-select:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+.role-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill="rgb(100, 100, 100)" fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  padding-right: 35px;
+  cursor: pointer;
+}
+
+/* Nút Đăng nhập / Đăng ký */
+.login-button {
+  width: 100%;
+  padding: 12px; 
+  background-color: #ffc107; 
+  color: #333; 
+  border: none;
+  border-radius: 8px;
+  font-size: 18px; 
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px; 
+  transition: background-color 0.3s;
+}
+
+.login-button:hover {
+  background-color: #e0a800;
+}
+
+/* --- SOCIAL LOGIN SECTION --- */
+.social-login-section {
+  margin-top: 20px; 
+}
+
+.or-text {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 15px; 
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.or-text::before,
+.or-text::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #eee;
+}
+
+.or-text:not(:empty)::before {
+  margin-right: .5em;
+}
+
+.or-text:not(:empty)::after {
+  margin-left: .5em;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 25px; 
+  margin-top: 15px;
+}
+
+.social-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  width: 45px; 
+  height: 45px;
+  padding: 0;
+  border: none;
+  background-color: transparent; 
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+/* ĐỊNH DẠNG HÌNH ẢNH (DÙNG CHO THẺ <img>) */
+.social-icon {
+  width: 100%; 
+  height: 100%;
+  object-fit: contain; 
+}
+
+.social-btn:hover {
+  opacity: 0.8;
+}
+
+/* --- LOGIN / REGISTER LINK SECTION --- */
+.register-link-section {
+  margin-top: auto; /* Đẩy phần này xuống dưới cùng */
+  padding-top: 20px;
+  font-size: 15px;
+}
+
+.register-link {
+  color: #ffc107; 
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+/* Tùy chỉnh thanh cuộn cho Webkit (Chrome, Safari, Edge) */
+.form-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.form-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.form-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.form-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Tùy chỉnh thanh cuộn cho Firefox */
+.form-container {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-height: 700px) {
+  .login-card {
+    max-height: 95vh; /* Chiều cao viewport trên màn hình nhỏ */
+  }
+  
+  .login-banner {
+    min-height: 400px;
+  }
+  
+  .login-content {
+    min-height: 400px;
+  }
+  
+  .logo-image {
+    width: 150px; /* Giảm kích thước logo trên màn hình nhỏ */
+  }
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+  .login-card {
+    flex-direction: column;
+    height: auto;
+    max-height: 90vh;
+  }
+  
+  .login-banner {
+    min-height: 200px;
+    padding: 20px;
+  }
+  
+  .login-content {
+    min-height: auto;
+  }
+  
+  .form-container {
+    overflow-y: visible;
+  }
+  
+  .logo-image {
+    width: 120px; /* Logo nhỏ hơn trên mobile */
+  }
+}

@@ -1,0 +1,432 @@
+/* --- QuizTake.css --- */
+
+/* Đảm bảo layout chính vẫn được giữ nguyên */
+.eduquiz-dashboard.quiz-take-mode {
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+    background-color: #f4f6f8;
+}
+
+/* --- 1. HEADER (Tối giản) --- */
+.eduquiz-dashboard.quiz-take-mode .main-header {
+    background-color: #3f51b5; /* Màu sắc khác biệt */
+    color: white;
+    padding: 10px 30px;
+}
+
+.eduquiz-dashboard.quiz-take-mode .header-branding {
+    align-items: center;
+}
+
+.eduquiz-dashboard.quiz-take-mode .header-branding .header-logo {
+    /* filter: invert(100%);  */
+    width: 35px;
+    height: 35px;
+    margin-right: 15px;
+}
+
+.eduquiz-dashboard.quiz-take-mode .user-name-display {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.header-timer {
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timer-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffeb3b; /* Vàng sáng */
+}
+
+.timer-value.warning {
+    color: #ff9800; /* Cam cảnh báo (dưới 5 phút) */
+    animation: pulse-warning 1s infinite alternate;
+}
+
+@keyframes pulse-warning {
+    from { opacity: 1; }
+    to { opacity: 0.7; }
+}
+
+.btn-submit {
+    background-color: #4caf50; /* Màu Xanh Nộp bài */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover:not(:disabled) {
+    background-color: #388e3c;
+}
+
+.btn-submit:disabled {
+    background-color: #a5d6a7;
+    cursor: not-allowed;
+}
+
+
+/* --- 2. LAYOUT CHÍNH --- */
+.main-content-area.quiz-take-layout {
+    /* Menu bên trái 200px (Điều hướng câu hỏi) */
+    grid-template-columns: 200px 1fr; 
+    overflow: hidden;
+}
+
+
+/* --- 3. QUESTION NAVIGATION (Sidebar) --- */
+.quiz-question-navigation {
+    background-color: #fff;
+    border-right: 1px solid #eee;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-title {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.question-grid {
+    display: grid;
+    /* 4 cột với kích thước đều nhau */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px;
+    margin-bottom: auto; /* Đẩy nav-actions xuống cuối */
+}
+
+.question-nav-item {
+    padding: 8px 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.question-nav-item:hover {
+    background-color: #f0f4ff;
+    border-color: #007bff;
+}
+
+.question-nav-item.answered {
+    background-color: #e8f5e9; /* Màu xanh lá nhạt cho câu đã trả lời */
+    border-color: #4caf50;
+    font-weight: 700;
+    color: #1b5e20;
+}
+
+.nav-actions {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.quiz-question-navigation .sidebar-item {
+    padding: 10px 0;
+    justify-content: flex-start;
+}
+
+/* --- 4. MAIN QUIZ SECTION --- */
+.quiz-main-section {
+    padding: 20px 40px;
+    overflow-y: auto;
+}
+
+.quiz-title-section {
+    font-size: 22px;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+.question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.question-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+}
+
+.question-number {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.question-text p {
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.option-item:hover {
+    background-color: #f8f9fa;
+}
+
+.option-item input[type="radio"] {
+    margin-right: 15px;
+    /* Điều chỉnh kích thước nút radio */
+    transform: scale(1.2); 
+    cursor: pointer;
+}
+
+.option-item label {
+    font-size: 16px;
+    color: #444;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+/* Khi radio được chọn */
+.option-item input[type="radio"]:checked + label {
+    font-weight: 600;
+    color: #007bff;
+}
+
+.option-item input[type="radio"]:checked,
+.option-item:has(input[type="radio"]:checked) {
+    border-color: #007bff;
+    background-color: #e6f0ff;
+}
+
+.quiz-footer-actions {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn-submit.final {
+    padding: 12px 30px;
+    font-size: 16px;
+}
+
+/* Trạng thái lỗi/tải */
+.loading-state, .error-state {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    color: #666;
+}
+
+
+/* --- THÊM MỚI: Style cho Webcam --- */
+.proctor-camera-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 200px; /* Kích thước nhỏ gọn */
+    height: 150px;
+    background-color: #000;
+    border-radius: 8px;
+    border: 2px solid #f44336; /* Viền đỏ báo hiệu đang quay */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    overflow: hidden;
+    z-index: 9999; /* Luôn nổi trên cùng */
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng hover để phóng to xem rõ hơn */
+.proctor-camera-container:hover {
+    width: 280px;
+    height: 210px;
+}
+
+.proctor-camera-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Lật gương webcam để nhìn tự nhiên hơn */
+}
+
+/* Đèn báo đỏ nhấp nháy */
+.recording-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+    z-index: 10000;
+}
+
+.rec-text {
+    position: absolute;
+    top: 8px;
+    right: 25px;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    z-index: 10000;
+}
+
+.timer-warning {
+    color: #ff4444;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* ẨN TOÀN BỘ UI CAMERA GIÁM SÁT */
+.proctor-camera-container {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -9999;
+}
+
+/* ẨN VIDEO */
+.proctor-camera-container video {
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* ẨN REC */
+.proctor-camera-container .rec-text {
+    display: none !important;
+}
+
+/* ===== PASSWORD OVERLAY ===== */
+.password-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* ===== PASSWORD BOX ===== */
+.password-box {
+    background: #fff;
+    width: 360px;
+    padding: 28px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    animation: passwordFadeIn 0.25s ease-out;
+}
+
+.password-box h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.password-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* INPUT */
+.password-box input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+.password-box input:focus {
+    border-color: #4f46e5;
+}
+
+/* ERROR */
+.password-error {
+    color: #e11d48;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* ACTIONS */
+.password-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.password-actions .btn-submit {
+    background: #4f46e5;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.password-actions .btn-cancel {
+    background: #e5e7eb;
+    color: #333;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+/* ANIMATION */
+@keyframes passwordFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

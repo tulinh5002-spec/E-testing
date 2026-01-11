@@ -1,0 +1,127 @@
+/* Lớp phủ mờ toàn màn hình */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Màu đen mờ */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Nằm trên cùng */
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Hộp thoại chính */
+.modal-content {
+  background: white;
+  width: 900px; /* Chiều rộng giống trong ảnh */
+  max-width: 95%;
+  border-radius: 12px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Header */
+.modal-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.modal-header h3 {
+  font-size: 22px;
+  color: #333;
+  font-weight: 700;
+  margin: 0;
+}
+
+.close-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+/* Body: Chứa 3 Card */
+.modal-body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cột đều nhau */
+  gap: 20px;
+}
+
+/* Style từng Card */
+.option-card {
+  border: 2px solid #eee;
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+}
+
+.option-card:hover {
+  /* Gradient từ màu xanh bạn đưa (#5f9cd4) sang một màu xanh đậm hơn hoặc nhạt hơn */
+  /* Bạn có thể chỉnh mã màu thứ 2 để ra đúng màu logo bạn muốn */
+  background: linear-gradient(135deg, #4392c0 0%, #3fdddd 100%); 
+  
+  border-color: transparent; /* Ẩn viền khi có nền màu */
+  transform: translateY(-5px); /* Nổi lên nhẹ */
+  box-shadow: 0 10px 25px rgba(95, 156, 212, 0.4); /* Bóng đổ màu xanh */
+}
+.card-icon {
+  margin-bottom: 20px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-card h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.option-card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Hiệu ứng xuất hiện */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+  .modal-body {
+    grid-template-columns: 1fr; /* Xếp dọc trên mobile */
+  }
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+}

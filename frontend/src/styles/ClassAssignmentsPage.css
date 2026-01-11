@@ -1,0 +1,194 @@
+/* Container tổng cho phần nội dung chính */
+.layout-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f5f6fa;
+}
+
+/* Nội dung bên phải (main content) */
+.layout-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Phần content chính trong page */
+.page-content {
+    flex: 1;
+    padding: 24px;
+}
+
+/* Container bài tập */
+.ca-container {
+    width: 100%;
+}
+
+/* Header bài tập */
+.ca-header-section h1 {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.ca-header-section .ca-subtitle {
+    color: #555;
+    margin-bottom: 24px;
+}
+
+/* Grid bài tập */
+.ca-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Card bài tập */
+.ca-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.ca-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Badge loại bài tập */
+.ca-type-tag {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-right: 8px;
+}
+
+.ca-type-tag.exam {
+    background: #e74c3c;
+}
+
+.ca-type-tag.assignment {
+    background: #3498db;
+}
+
+/* Trạng thái */
+.ca-status-dot {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ca-status-dot.published {
+    color: #27ae60;
+}
+
+.ca-status-dot.closed {
+    color: #e74c3c;
+}
+
+/* Title */
+.ca-title {
+    margin: 12px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Info items */
+.ca-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.ca-info-item span.icon {
+    margin-right: 6px;
+}
+
+/* Button bắt đầu làm bài */
+.ca-action-btn {
+    padding: 10px;
+    background: #667eea;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.ca-action-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Empty / loading state */
+.ca-loading,
+.ca-empty {
+    text-align: center;
+    margin-top: 50px;
+    color: #777;
+}
+
+.ca-empty img {
+    width: 120px;
+    margin-bottom: 12px;
+}
+
+.status-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+.status-badge.done { background: #d1fae5; color: #065f46; }
+.status-badge.pending { background: #fee2e2; color: #991b1b; }
+.score-text { color: #2563eb; font-weight: bold; }
+.is-done { background-color: #4b5563 !important; }
+
+.ca-search-wrapper {
+    margin-top: 10px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.ca-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px 15px;
+    transition: all 0.3s ease;
+}
+
+.ca-search-box:focus-within {
+    border-color: #3498db;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
+}
+
+.ca-search-box input {
+    border: none;
+    outline: none;
+    margin-left: 10px;
+    width: 100%;
+    font-size: 14px;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.ca-divider {
+    border: 0;
+    height: 1px;
+    background: #eee;
+    margin: 20px 0;
+}

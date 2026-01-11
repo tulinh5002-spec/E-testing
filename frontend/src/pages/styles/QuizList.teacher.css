@@ -1,0 +1,609 @@
+/* --- 1. GLOBAL LAYOUT --- */
+.eduquiz-dashboard {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+    width: 100%; /* Thêm dòng này */
+    overflow: hidden; /* Thêm dòng này để ngăn cuộn ngang toàn trang */
+    background-color: #f4f6f8;
+}
+
+.main-content-area {
+    display: grid;
+    /* Sidebar 250px (Trạng thái Mở) */
+    grid-template-columns: 250px 1fr; 
+    overflow: hidden;
+    transition: grid-template-columns 0.3s ease; /* Thêm transition cho việc thu gọn */
+    min-width: 0; /* THÊM DÒNG NÀY: Cực kỳ quan trọng để chống tràn */
+}
+
+/* TRẠNG THÁI THU GỌN: Sidebar 80px */
+.eduquiz-dashboard.collapsed .main-content-area {
+    grid-template-columns: 80px 1fr; 
+}
+
+/* --- 2. HEADER --- */
+.main-header {
+    height: 100px;
+    background-color: #fff;
+    padding: 0px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Đẩy 3 khối ra 2 đầu và giữa */
+}
+
+.header-branding, .header-actions {
+    flex: 1; 
+    display: flex;
+    align-items: center;
+}
+.header-actions {
+    justify-content: flex-end; /* Nút bấm dạt sang phải */
+}
+
+
+.header-branding {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.header-logo {
+    width: auto;
+    height: 32px;
+    margin-right: 20px;
+}
+
+/* Ẩn tên người dùng và logo khi Sidebar thu gọn (tùy chọn) */
+.eduquiz-dashboard.collapsed .header-branding .user-name-display {
+    display: none;
+}
+.eduquiz-dashboard.collapsed .header-branding .header-logo {
+    width: 35px; /* Giữ logo nhỏ */
+    margin-right: 0;
+}
+
+.header-search-box {
+    flex: 2; /* Chiếm không gian rộng hơn ở giữa */
+    max-width: 400px;
+    position: relative;
+    margin: 0 auto; /* Căn giữa tuyệt đối */
+}
+
+.header-search-box input {
+    width: 100%;
+    height: 36px; /* Chiều cao input nhỏ gọn */
+    padding: 0 15px 0 35px; /* Padding trái chừa chỗ cho icon */
+    border-radius: 20px;
+    border: 1px solid #e0e0e0;
+    font-size: 14px;
+    background-color: #f9f9f9;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.header-search-box input:focus {
+    background-color: #fff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.search-icon-btn {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-error {
+    background: none;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-create {
+    background: linear-gradient(135deg, #4392c0 0%, #3fdddd 100%);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.header-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* --- 3. SIDEBAR --- */
+.main-sidebar {
+    background-color: #fff;
+    padding: 20px 0;
+    border-right: 1px solid #eee;
+    overflow-y: auto;
+    width: 250px; /* Cố định width */
+    transition: width 0.3s ease;
+    display: flex; 
+    flex-direction: column;
+    position: relative; /* Quan trọng cho nút toggle */
+    padding-bottom: 50px; 
+    flex-shrink: 0; /* Đảm bảo Sidebar luôn giữ đúng 250px hoặc 80px */
+    z-index: 10;    /* Đảm bảo Sidebar nằm trên vùng nội dung nếu có đổ bóng */
+}
+
+/* TRẠNG THÁI THU GỌN: Sidebar 80px */
+.eduquiz-dashboard.collapsed .main-sidebar {
+    width: 80px;
+}
+
+.sidebar-item-group {
+    margin-bottom: 5px;
+}
+
+.sidebar-item {
+    padding: 10px 20px;
+    cursor: pointer;
+    color: #333;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Style cho text trong sidebar item để ẩn/hiện dễ hơn */
+.sidebar-item-text {
+    overflow: hidden; 
+    white-space: nowrap;
+    width: 100%;
+    opacity: 1;
+    transition: width 0.3s ease, opacity 0.1s ease 0.2s; /* Trì hoãn opacity một chút */
+}
+
+/* TRẠNG THÁI THU GỌN: Ẩn text */
+.eduquiz-dashboard.collapsed .sidebar-item-text {
+    width: 0;
+    opacity: 0;
+    transition: width 0.3s ease, opacity 0.1s ease;
+}
+
+.sidebar-item.parent {
+    font-weight: 700;
+    color: #007bff;
+    /* Ẩn mũi tên xổ xuống mặc định (nếu có) */
+    padding-right: 20px; 
+}
+
+/* TRẠNG THÁI THU GỌN: Sidebar Item */
+.eduquiz-dashboard.collapsed .sidebar-item {
+    padding: 10px 0; 
+    justify-content: center;
+}
+
+.submenu {
+    border-left: 3px solid transparent;
+    margin-top: 5px;
+    /* Ẩn submenu khi collapse */
+    overflow: hidden;
+    height: auto;
+    transition: height 0.3s ease;
+}
+
+.eduquiz-dashboard.collapsed .submenu {
+    height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-subitem {
+    padding: 8px 20px 8px 30px; 
+    cursor: pointer;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+/* TRẠNG THÁI THU GỌN: Ẩn sub-item */
+.eduquiz-dashboard.collapsed .sidebar-subitem {
+    display: none;
+}
+
+.sidebar-subitem:hover {
+    background-color: #f0f4ff;
+}
+
+.sidebar-subitem.active {
+    background-color: #e6f0ff; 
+    border-left: 3px solid #007bff;
+    color: #007bff;
+    font-weight: 600;
+}
+
+.sidebar-item.active {
+    background-color: #e6f0ff; 
+    border-left: 3px solid #007bff;
+    color: #007bff;
+    font-weight: 600;
+}
+
+/* TRẠNG THÁI THU GỌN: Sidebar Item Active */
+.eduquiz-dashboard.collapsed .sidebar-item.active {
+    border-left: none; 
+    box-shadow: inset 3px 0 0 0 #007bff; /* Tạo vệt xanh bên phải */
+    color: #007bff;
+}
+
+/* THÊM CSS CHO NÚT COLLAPSE */
+.sidebar-toggle-container {
+    position: absolute;
+    top: 50%; /* Đưa nút về giữa chiều cao sidebar */
+    right: -12px; /* Dịch ra ngoài sidebar 1 nửa */
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.sidebar-toggle {
+    /* 🎯 ĐÃ SỬA: Kích thước và hình dáng nút pill */
+    width: 30px; 
+    height: 48px; 
+    border-radius: 10px; 
+    background-color: #f4f6f8; /* Nền xám nhạt */
+    border: none; 
+    color: #888; /* Màu mũi tên xám nhạt hơn */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 🎯 ĐÃ SỬA: Đổ bóng tinh tế giống ảnh mẫu */
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.08), 0px 0px 0px 1px rgba(0, 0, 0, 0.02); 
+    transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    font-size: 18px; /* Kích thước mũi tên lớn hơn */
+    outline: none;
+}
+
+.sidebar-toggle:hover {
+    background-color: #e0e0e0; /* Thay đổi màu nền khi hover */
+    color: #666; /* Màu mũi tên đậm hơn khi hover */
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.12), 0px 0px 0px 1px rgba(0, 0, 0, 0.04); /* Đổ bóng mạnh hơn khi hover */
+}
+
+
+/* TRẠNG THÁI THU GỌN: Xoay mũi tên */
+.eduquiz-dashboard.collapsed .sidebar-toggle {
+    transform: rotate(180deg);
+}
+
+/* Xử lý Copyright/Footer */
+.copyright-info {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #999;
+    margin-top: auto;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* TRẠNG THÁI THU GỌN: Ẩn copyright */
+.eduquiz-dashboard.collapsed .copyright-info {
+    opacity: 0; 
+    height: 0;
+    padding: 0;
+}
+
+/* --- 4. MAIN CONTENT AREA (Quiz Management) --- */
+/* (Giữ nguyên các style còn lại cho quiz-management-area, table,...) */
+.quiz-management-area {
+    padding: 20px;
+    overflow-y: auto;
+    min-width: 0; /* CỰC KỲ QUAN TRỌNG: Để Grid bên trong không đẩy bung Sidebar */
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.quiz-list-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.quiz-tab {
+    padding: 8px 15px;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+}
+
+.quiz-tab.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+}
+
+.search-filter-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-filter-box input {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    width: 300px;
+}
+
+.filter-btn {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* --- Table Styles --- */
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    color: #888;
+    font-size: 18px;
+}
+
+.quiz-table-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.quiz-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.quiz-table th, .quiz-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.quiz-table th {
+    background-color: #f8f9fa;
+    color: #444;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.quiz-table tr:hover {
+    background-color: #fafafa;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.published {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-badge.draft {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.action-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 5px;
+    font-size: 13px;
+    transition: opacity 0.2s;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+.action-btn.edit {
+    background-color: #007bff;
+    color: white;
+}
+
+.action-btn.delete {
+    background-color: #dc3545;
+    color: white;
+}
+/* --- XÓA BỎ CSS TABLE CŨ NẾU KHÔNG DÙNG NỮA --- */
+/* .table-wrapper, .custom-table... (Có thể xóa đi cho gọn) */
+
+
+/* --- THÊM CSS MỚI CHO LƯỚI THẺ (GRID) --- */
+
+/* Container lưới: Tự động chia cột, mỗi thẻ rộng tối thiểu 350px */
+/* --- SỬA TẠI ĐÂY --- */
+.quiz-grid-container {
+    display: grid;
+    /* Đổi từ repeat(auto-fill, minmax(350px, 1fr)) sang 2 cột bằng nhau */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    margin-top: 15px;
+    width: 100%; /* Đảm bảo grid không vượt quá khung chứa */
+}
+
+/* Style cho từng Thẻ (Card) */
+.quiz-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 5px 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+flex-wrap: nowrap;
+    width: 100%; /* Để thẻ chiếm hết 50% độ rộng của cột */
+    /* max-width: 420px;  <-- XÓA HOẶC COMMENT DÒNG NÀY */
+    
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    box-sizing: border-box; /* Đảm bảo padding không làm tràn thẻ */
+}
+
+.quiz-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    border-color: #f97316;
+}
+
+/* Icon Box (Giống hệt mẫu) */
+.card-icon-box {
+    position: relative;
+    width: 45px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-file-orange {
+    font-size: 42px;
+    color: #f97316;
+    font-weight: 300;
+}
+
+.icon-check-circle {
+    position: absolute;
+    bottom: 6px;
+    right: -2px;
+    background: #f97316;
+    color: white;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* Thông tin chữ */
+.card-info {
+   flex: 1;
+    min-width: 0; /* QUAN TRỌNG: Ép khối chữ phải co lại để nhường chỗ */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.quiz-name {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;      /* Không cho chữ nhảy xuống dòng */
+    overflow: hidden;         /* Ẩn phần chữ dư thừa */
+    text-overflow: ellipsis;  /* Biến phần dư thành dấu ... */
+    width: 100%;
+}
+
+.meta-text {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+/* Badge số 0 xanh lá (Giống mẫu) */
+.badge-circle-green {
+    width: 28px;
+    height: 28px;
+    background-color: #65a30d;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;   /* Không cho badge bị bóp méo */
+    margin-left: auto;
+}
+
+/* Style riêng cho icon thư mục */
+.folder-icon-large {
+    font-size: 40px;
+    color: #9ca3af;
+}
+.tag-azota {
+    background: #0ea5e9;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+/* lượt làm bài  */
+.tooltip {
+    position: relative;
+}
+
+.tooltip-text {
+    position: absolute;
+    bottom: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s;
+}
+
+.tooltip:hover .tooltip-text {
+    opacity: 1;
+}
